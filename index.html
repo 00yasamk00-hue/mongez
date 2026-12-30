@@ -39,6 +39,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="supabase.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <style>
         /* ============ متغيرات الثيم ============ */
@@ -163,6 +166,53 @@
     </style>
 </head>
 <body class="min-h-screen overflow-x-hidden antialiased">
+    <!-- ======= تسجيل الدخول ======= -->
+    <div id="authScreen" class="hidden min-h-screen grid lg:grid-cols-2 bg-slate-950">
+        <div class="hidden lg:flex relative overflow-hidden items-center justify-center p-12 bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-950">
+            <div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 20% 20%,#60a5fa 0,transparent 35%),radial-gradient(circle at 80% 80%,#818cf8 0,transparent 35%)"></div>
+            <div class="relative max-w-lg text-white">
+                <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center mb-8"><i data-lucide="graduation-cap" class="w-9 h-9"></i></div>
+                <h2 class="text-4xl font-black leading-tight">خطتك الدراسية، منظمة وآمنة في مكان واحد.</h2>
+                <p class="mt-5 text-blue-100 leading-8">سجّل دخولك للوصول إلى مهامك من أي جهاز، مع حفظ آمن لكل مستخدم عبر Supabase.</p>
+                <div class="mt-10 grid grid-cols-2 gap-3 text-sm">
+                    <div class="p-4 rounded-2xl bg-white/10">✓ مزامنة سحابية</div>
+                    <div class="p-4 rounded-2xl bg-white/10">✓ بيانات خاصة بك</div>
+                    <div class="p-4 rounded-2xl bg-white/10">✓ تحقق من البيانات</div>
+                    <div class="p-4 rounded-2xl bg-white/10">✓ استعادة كلمة المرور</div>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center justify-center p-6 sm:p-10">
+            <div class="w-full max-w-md">
+                <div class="lg:hidden flex items-center gap-3 mb-8 text-white"><div class="p-3 rounded-xl bg-blue-600"><i data-lucide="graduation-cap" class="w-7 h-7"></i></div><span class="text-xl font-black">مُنجِز الجامعي</span></div>
+                <h1 id="authTitle" class="text-3xl font-black text-white">مرحباً بعودتك</h1>
+                <p id="authSubtitle" class="mt-2 text-slate-400">سجّل دخولك لمتابعة خطتك الدراسية.</p>
+                <form id="authForm" class="mt-8 space-y-5" novalidate>
+                    <input type="hidden" id="authMode" value="login">
+                    <div>
+                        <label for="authEmail" class="block text-sm text-slate-300 mb-2">البريد الإلكتروني</label>
+                        <input id="authEmail" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com" class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div id="passwordField">
+                        <label for="authPassword" class="block text-sm text-slate-300 mb-2">كلمة المرور</label>
+                        <input id="authPassword" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="••••••••" class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div id="passwordConfirmField" class="hidden">
+                        <label for="authPasswordConfirm" class="block text-sm text-slate-300 mb-2">تأكيد كلمة المرور</label>
+                        <input id="authPasswordConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="••••••••" class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div id="authError" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm"></div>
+                    <div id="authSuccess" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm"></div>
+                    <button id="authSubmit" type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold shadow-lg shadow-blue-900/30">
+                        <span id="authSubmitText">تسجيل الدخول</span>
+                    </button>
+                    <button id="forgotButton" type="button" class="w-full text-sm text-blue-400 hover:text-blue-300">نسيت كلمة المرور؟</button>
+                    <button id="authSwitch" type="button" class="w-full text-sm text-slate-400 hover:text-white"><span id="authSwitchText">جديد؟ إنشاء حساب</span></button>
+                </form>
+                <p class="mt-8 text-center text-xs text-slate-600">حماية بياناتك عبر Supabase Auth وRLS.</p>
+            </div>
+        </div>
+    </div>
 
     <!-- ======= مودال الترحيب ======= -->
     <div id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"
@@ -197,7 +247,7 @@
     </div>
 
     <!-- ======= واجهة التطبيق ======= -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div id="appShell" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
         <!-- الهيدر -->
         <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 pb-6 border-b border-slate-200 dark:border-slate-800 animate__animated animate__fadeInDown">
@@ -246,6 +296,10 @@
                 <div class="hidden sm:flex flex-col items-end px-4 py-2 bg-white dark:bg-slate-800/40 rounded-xl border border-slate-200 dark:border-slate-800">
                     <span id="currentDate" class="text-sm font-bold text-slate-700 dark:text-slate-300">--</span>
                     <span id="currentTime" class="text-xs text-slate-500 dark:text-slate-400">--</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="authUserLabel" class="hidden lg:inline text-xs text-slate-500 dark:text-slate-400 max-w-40 truncate"></span>
+                    <button id="signOutButton" type="button" class="px-3 py-2.5 bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 rounded-xl text-sm border border-red-200 dark:border-red-900/40">تسجيل الخروج</button>
                 </div>
             </div>
         </header>
@@ -629,6 +683,13 @@
     const STORAGE_KEY = 'university_tasks_v2';
     const WELCOME_KEY = 'welcome_seen_date';
 
+    window.setTasksFromSupabase = function (remoteTasks) {
+        tasks = Array.isArray(remoteTasks) ? remoteTasks : [];
+        refreshSubjectsDatalist();
+        renderTasks();
+        updateDashboard();
+    };
+
     // ============================================================
     // التهيئة
     // ============================================================
@@ -739,6 +800,12 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
         catch(e) { showToast("تعذّر الحفظ", "مساحة التخزين ممتلئة.", "alert"); }
         updateDashboard();
+        if (window.munjizSupabase && window.munjizSupabase.syncFullTasks) {
+            window.munjizSupabase.syncFullTasks(tasks).catch(error => {
+                console.error('[Supabase] syncFullTasks', error);
+                showToast("تعذّر المزامنة", error.message || "تحقق من الاتصال وسياسات RLS.", "alert");
+            });
+        }
     }
 
     // ============================================================
@@ -1372,8 +1439,19 @@
                 const existingIds = new Set(tasks.map(t => t.id));
                 let added = 0;
                 incoming.forEach(t => {
-                    if (t && t.id && !existingIds.has(t.id)) { tasks.push(t); added++; }
+                    const valid = t && typeof t === 'object'
+                        && typeof t.id === 'string' && t.id
+                        && typeof t.title === 'string' && t.title.trim() && t.title.length <= 120
+                        && typeof t.subject === 'string' && t.subject.trim() && t.subject.length <= 60
+                        && Number.isFinite(new Date(t.startDate).getTime())
+                        && Number.isFinite(new Date(t.endDate).getTime())
+                        && new Date(t.endDate) > new Date(t.startDate)
+                        && ['assignment','exam','project','review','other'].includes(t.category)
+                        && ['high','medium','low'].includes(t.priority)
+                        && typeof t.completed === 'boolean';
+                    if (valid && !existingIds.has(t.id)) { tasks.push(t); added++; }
                 });
+                if (incoming.length && added === 0) throw new Error('لا توجد مهام صالحة جديدة');
                 saveToLocalStorage();
                 renderTasks();
                 refreshSubjectsDatalist();
